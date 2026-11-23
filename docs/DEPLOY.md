@@ -357,7 +357,8 @@ Không bật `APP_DEBUG=true` cho cả site (lộ stack trace, SQL, dữ liệu 
 
 Lỗi hay gặp: upload zip từ máy local kèm `bootstrap/cache/packages.php`/`services.php` → server `--no-dev` thiếu
 provider của Pail/Sail/Collision → mọi request 500. Sửa: `rm bootstrap/cache/*.php && php artisan optimize`.
-Đóng zip deploy thì bỏ `bootstrap/cache/*.php`, `storage/framework/cache/data`, `storage/logs`.
+Đóng zip deploy thì bỏ `bootstrap/cache/*.php`, `storage/framework/cache/data`, `storage/logs` **và `public/hot`**
+(file `npm run dev` tạo ra — lọt lên server là trang tải CSS/JS từ `[::1]:5173`, mất giao diện; từ 21/11 code đã bỏ qua file này ngoài local, nhưng vẫn nên xoá).
 
 ## 8. Checklist trước khi mở cho người dùng
 

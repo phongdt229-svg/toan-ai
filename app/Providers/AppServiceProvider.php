@@ -27,6 +27,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -71,6 +72,12 @@ class AppServiceProvider extends ServiceProvider
     {
         // MariaDB 10.4 + utf8mb4: index tối đa 767 byte → giới hạn string mặc định 191.
         Schema::defaultStringLength(191);
+
+        // `public/hot` chỉ có khi `npm run dev` đang chạy — lỡ đóng vào zip deploy thì Laravel lấy CSS/JS từ
+        // [::1]:5173 (máy người xem) và cả site trắng trơn, không bấm được gì (sự cố 21/11). Ngoài local, mặc kệ file đó.
+        if (! $this->app->isLocal()) {
+            Vite::useHotFile(storage_path('framework/vite.hot'));
+        }
 
         // Local: nổ ngay khi lazy loading / gán field ngoài fillable — bắt N+1 từ sớm.
         Model::shouldBeStrict($this->app->isLocal());
