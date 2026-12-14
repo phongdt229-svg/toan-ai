@@ -327,7 +327,7 @@ Sản phẩm học trực tuyến, không có cửa hàng → hồ sơ Google l�
   `areaServed=VN` sẵn — không cần `hreflang` vì chỉ có một ngôn ngữ).
 - **Thông báo Bộ Công Thương** (online.gov.vn → đăng ký tài khoản → "Thông báo website TMĐT bán hàng"): khi hồ sơ được
   duyệt, lấy link trang chi tiết trong đoạn mã nhúng đặt vào `SITE_MOIT_URL`, lưu ảnh logo của đoạn mã đó thành
-  `public/images/da-thong-bao-bo-cong-thuong.png`, rồi đặt `SITE_MOIT_BADGE=true` (mặc định ẩn) để footer hiện huy hiệu;
+  `public/images/da-thong-bao-bo-cong-thuong.png`, footer tự hiện huy hiệu (`SITE_MOIT_BADGE` mặc định `true`, đặt `false` để tạm ẩn);
   chưa duyệt thì để trống (gắn là khai gian).
 - Kiểm tra: dán trang chủ vào [Rich Results Test](https://search.google.com/test/rich-results) — Organization phải có
   `address`/`contactPoint` đúng như đã khai.

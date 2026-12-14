@@ -47,8 +47,8 @@ return [
     | ảnh gốc là http, trang https sẽ chặn). Chưa có file thì footer hiện link chữ thay cho ảnh.
     */
     'moit_url' => env('SITE_MOIT_URL', ''),
-    // Tạm ẩn huy hiệu mà vẫn giữ link hồ sơ trong .env (yêu cầu 17/11). Bật lại: SITE_MOIT_BADGE=true.
-    'moit_badge' => (bool) env('SITE_MOIT_BADGE', false),
+    // Công tắc ẩn tạm mà vẫn giữ link hồ sơ trong .env (ẩn 17/11, hiện lại 14/12). Ẩn: SITE_MOIT_BADGE=false.
+    'moit_badge' => (bool) env('SITE_MOIT_BADGE', true),
     'moit_logo' => env('SITE_MOIT_LOGO', 'images/da-thong-bao-bo-cong-thuong.png'),
 
     /*
