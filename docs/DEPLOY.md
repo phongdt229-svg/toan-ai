@@ -94,7 +94,10 @@ BACKUP_KEEP_DAYS=14
 4. Chạy `php artisan payments:check-vnpay` — lệnh in các URL cần khai và gọi thử API truy vấn với một mã đơn không tồn tại:
    báo "mã website và hash secret đúng" là xong; 97 = sai hash secret; 02 = sai TMN code. Không tạo giao dịch, không trừ tiền.
 5. Thử một đơn thật trên sandbox bằng thẻ test NCB trong tài liệu VNPAY, xem kết quả ở Quản trị → Giao dịch.
-6. Lên production: đổi `VNPAY_PAY_URL` / `VNPAY_API_URL` sang domain production VNPAY cấp, key production, chạy lại bước 4.
+6. Lên production: dùng TMN code + hash secret **production** (khác bộ sandbox), đổi URL theo email VNPAY cấp
+   (thường là `VNPAY_PAY_URL=https://pay.vnpay.vn/vpcpay.html`, `VNPAY_API_URL=https://merchant.vnpay.vn/merchant_webapi/api/transaction`),
+   khai lại IPN URL ở trang quản trị merchant **production**, `php artisan optimize:clear && php artisan optimize`, chạy lại bước 4.
+   CSP `form-action` đã cho phép cả `*.vnpayment.vn` (sandbox) lẫn `*.vnpay.vn` (production) — đổi sang domain khác thì sửa `SecurityHeaders`.
 
 > Trang mua chỉ hiện nút VNPAY khi `vnpay` có trong `PAYMENT_METHODS`. Gỡ ra thì đơn VNPAY cũ vẫn đối soát / hoàn tiền được.
 

@@ -29,6 +29,7 @@ class InfrastructureTest extends SubscriptionTestCase
         $this->assertStringContainsString("frame-ancestors 'self'", $csp);
         $this->assertStringContainsString('https://*.momo.vn', $csp);
         $this->assertStringContainsString('https://*.vnpayment.vn', $csp);
+        $this->assertStringContainsString('https://*.vnpay.vn', $csp); // trang thanh toán VNPAY production
     }
 
     public function test_hsts_only_over_https_and_private_pages_are_not_cached(): void
