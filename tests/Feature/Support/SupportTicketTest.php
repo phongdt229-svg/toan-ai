@@ -103,9 +103,12 @@ class SupportTicketTest extends TestCase
 
     public function test_wrong_captcha_is_rejected(): void
     {
-        $answer = $this->solveCaptcha();
+        // Lấy đáp án từ CHÍNH payload (payload() tự mở trang sinh captcha mới) — giải riêng một lần trước đó thì
+        // "đáp án cũ + 1" thỉnh thoảng trùng đúng đáp án mới và test đỏ ngẫu nhiên.
+        $payload = $this->payload();
+        $payload['captcha']++;
 
-        $this->post(route('support.store'), $this->payload(['captcha' => $answer + 1]))
+        $this->post(route('support.store'), $payload)
             ->assertSessionHasErrors('captcha');
 
         $this->assertSame(0, SupportTicket::count());

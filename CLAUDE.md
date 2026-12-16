@@ -80,6 +80,8 @@ Roadmap **Phase 0–10 đã xong**. Triển khai production: [docs/DEPLOY.md](do
   lệnh này còn tạo `storage/framework/maintenance.php` mà `public/index.php` nạp trước cả Composer).
   `bootstrap/app.php` cố ý **không chặn** `up`, `dang-nhap`, `quan-tri/bao-tri` — đường cứu hộ khi admin mất
   cookie bỏ qua. Thêm route vào danh sách này phải cân nhắc: mỗi mục là một cửa còn mở lúc site đang đóng.
+  Cùng trang có nút **Làm mới cấu hình** (`ConfigRefreshService`): dọn + dựng lại config/route/view/event cache, reset OPcache —
+  thay cho SSH `optimize:clear && optimize` sau khi sửa `.env`. Cố ý KHÔNG `cache:clear` (mất throttle, bản xem trước nhập đề…).
 - Đo lường (GA4 + GTM + thẻ xác minh Search Console) khai ở `config/site.php`, nhúng ở `layouts/base`.
   Local/test để TRỐNG để không làm bẩn số liệu thật — thử thì đặt `GOOGLE_ANALYTICS_ID` / `GOOGLE_TAG_MANAGER_ID` trong `.env`.
   Bật thêm công cụ theo dõi nào cũng **phải khai vào Chính sách bảo mật §3 + §8** và sửa `legal_updated_at`;

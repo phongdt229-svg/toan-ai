@@ -96,6 +96,24 @@
 
                 </div>
             </div>
+
+            <div class="card border mt-3" data-refresh-config>
+                <div class="card-body">
+                    <h3 class="h6 fw-bold mb-1">Làm mới cấu hình</h3>
+                    <p class="small text-secondary mb-3">
+                        Bấm sau khi sửa <code>.env</code> (khoá thanh toán, email, Bộ Công Thương…) hoặc upload code mới —
+                        thay cho lệnh <code>php artisan optimize:clear &amp;&amp; php artisan optimize</code>.
+                        Không đăng xuất ai, không xoá dữ liệu, không làm gián đoạn site.
+                    </p>
+                    <form method="POST" action="{{ route('admin.maintenance.refresh-config') }}"
+                          data-confirm="Làm mới cấu hình từ .env ngay bây giờ?" data-confirm-ok="Làm mới">
+                        @csrf
+                        <button class="btn btn-outline-primary">
+                            <i class="bi bi-arrow-clockwise me-1"></i>Làm mới cấu hình
+                        </button>
+                    </form>
+                </div>
+            </div>
         </div>
 
         <div class="col-12 col-xl-5">

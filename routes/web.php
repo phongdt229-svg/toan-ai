@@ -505,6 +505,8 @@ Route::middleware('auth')->group(function () {
             Route::get('bao-tri', [MaintenanceController::class, 'edit'])->name('maintenance.edit');
             Route::post('bao-tri', [MaintenanceController::class, 'store'])->name('maintenance.store');
             Route::delete('bao-tri', [MaintenanceController::class, 'destroy'])->name('maintenance.destroy');
+            Route::post('bao-tri/lam-moi-cau-hinh', [MaintenanceController::class, 'refreshConfig'])
+                ->middleware('throttle:6,1')->name('maintenance.refresh-config');
 
             Route::get('cai-dat', [AdminSettingsController::class, 'edit'])->name('settings');
             Route::put('cai-dat/ho-so', [AdminSettingsController::class, 'updateProfile'])->name('settings.profile');

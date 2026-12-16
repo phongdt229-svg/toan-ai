@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\MaintenanceModeRequest;
+use App\Http\Requests\Admin\RefreshConfigRequest;
+use App\Services\Admin\ConfigRefreshService;
 use App\Services\Admin\MaintenanceModeService;
 use Illuminate\Foundation\Http\MaintenanceModeBypassCookie;
 use Illuminate\Http\RedirectResponse;
@@ -53,5 +55,18 @@ class MaintenanceController extends Controller
         Cookie::queue(Cookie::forget(MaintenanceModeService::BYPASS_COOKIE));
 
         return redirect()->route('admin.maintenance.edit')->with('status', 'Đã tắt chế độ bảo trì. Site đang phục vụ bình thường.');
+    }
+
+    /** Sau khi sửa `.env` / upload code: dọn và dựng lại cache cấu hình, khỏi phải SSH chạy artisan. */
+    public function refreshConfig(RefreshConfigRequest $request, ConfigRefreshService $config): RedirectResponse
+    {
+        try {
+            $ran = $config->refresh($request->user());
+        } catch (RuntimeException $e) {
+            return redirect()->route('admin.maintenance.edit')->with('error', $e->getMessage());
+        }
+
+        return redirect()->route('admin.maintenance.edit')
+            ->with('status', 'Đã làm mới cấu hình ('.implode(', ', $ran).'). Thay đổi trong .env đã có hiệu lực.');
     }
 }
